@@ -1,6 +1,6 @@
 {
     "name": "voilab/tctable",
-    "version": "2.0.0",
+    "version": "3.0.0",
     "description": "Create quickly and efficiently tables without HTML formatting and with advanced page break options",
     "keywords": [
         "voilab",
@@ -21,7 +21,7 @@
     ],
     "require": {
         "php" : ">=8.0.0",
-        "tecnickcom/tcpdf": "6.*"
+        "tecnickcom/tcpdf": "^7.0.33"
     },
     "require-dev": {
         "phpunit/phpunit" : "4.*",
