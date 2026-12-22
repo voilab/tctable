@@ -968,6 +968,8 @@ class TcTable {
             $data = '';
         }
         if ($this->drawByUserFunc($data, $column, $row, $header) === false) {
+            // TCPDF 7 needs content in cell to be not empty when cell has a background color
+            $dataToDraw = $data === '' || $data === null ? ' ' : $data;
             $h = $this->getRowHeight();
             if ((!$header && $c['isMultiLine']) || ($header && $c['isMultiLineHeader'])) {
                 // for multicell, if maxh = null, set it to cell's height, so
@@ -982,7 +984,7 @@ class TcTable {
                     $c['y'] = $pos;
                 }
 
-                $this->pdf->MultiCell($c['width'], $h, $data, $c['border'],
+                $this->pdf->MultiCell($c['width'], $h, $dataToDraw, $c['border'],
                     $c['align'], $c['fill'], $c['ln'], $c['x'], $c['y'],
                     $c['reseth'], $c['stretch'], $c['isHtml'],
                     $c['autoPadding'], $c['maxh'] === null ? $h : $c['maxh'],
@@ -995,7 +997,7 @@ class TcTable {
                     $this->pdf->SetX($x);
                 }
             } else {
-                $this->pdf->Cell($c['width'], $h, $data, $c['border'],
+                $this->pdf->Cell($c['width'], $h, $dataToDraw, $c['border'],
                     $c['ln'], $c['align'], $c['fill'], $c['link'],
                     $c['stretch'], $c['ignoreHeight'], $c['calign'],
                     $c['valign']);
